@@ -1,0 +1,5 @@
+Finding,Documented observation,Source reference,Assessment
+Evidence handling,A Windows image named image-ntfs.raw was attached using losetup and mounted read-only with noexec; df confirmed the mounted volume.,Windows report p. 1,Documented lab observation; not a confirmed security incident
+Accounts and deleted files,"The mounted Users directory contained Public and Student User directories; two deleted PDFs were identified under the Student User Documents area, with MD5 hashes noted in the source report.",Windows report p. 2,Documented lab observation; not a confirmed security incident
+User activity,The investigation reviewed recent SDelete.zip extraction metadata and identified Firefox Installer.exe execution activity.,Windows report p. 2,Documented lab observation; not a confirmed security incident
+System configuration,"Registry examination reported Windows 10 Pro N and software including VirtualBox, Chrome and Firefox.",Windows report p. 2,Documented lab observation; not a confirmed security incident
