@@ -11,24 +11,30 @@ from pathlib import Path
 def read_failures(path):
     failures = defaultdict(list)
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        rows = csv.DictReader(stream)
+        rows = csv.DictReader(stream, strict=True)
         required = {"timestamp", "source_ip", "username", "outcome"}
-        if not required.issubset(rows.fieldnames or []):
+        fields = rows.fieldnames or []
+        if not required.issubset(fields):
             raise ValueError("Expected CSV columns: timestamp, source_ip, username, outcome")
+        if len(fields) != len(set(fields)):
+            raise ValueError("CSV column names must be unique")
         for row in rows:
             try:
+                if None in row or any(row[field] is None for field in fields):
+                    raise ValueError("expected the same number of fields as the header")
                 timestamp = datetime.fromisoformat(row["timestamp"].strip())
                 if timestamp.utcoffset() is None:
                     raise ValueError("timestamp requires a UTC offset")
+                timestamp = timestamp.astimezone(timezone.utc)
                 source_ip = str(ipaddress.ip_address(row["source_ip"].strip()))
                 username = row["username"].strip()
                 outcome = row["outcome"].strip().lower()
                 if not username or outcome not in {"success", "failure"}:
                     raise ValueError("expected a username and success or failure")
-            except (AttributeError, ValueError) as error:
+            except (ValueError, OverflowError) as error:
                 raise ValueError(f"CSV line {rows.line_num}: {error}") from error
             if outcome == "failure":
-                failures[source_ip].append((timestamp.astimezone(timezone.utc), username))
+                failures[source_ip].append((timestamp, username))
     return failures
 
 
