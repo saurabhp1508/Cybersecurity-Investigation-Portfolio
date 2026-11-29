@@ -1,0 +1,18 @@
+Dashboard panel 1 — authentication counts
+index=auth_lab sourcetype=auth_lab_csv
+| stats count by event_id
+
+Dashboard panel 2 — failures over time
+index=auth_lab sourcetype=auth_lab_csv event_id=4625
+| timechart span=1m count
+
+Dashboard panel 3 / alert — sources with repeated failures
+index=auth_lab sourcetype=auth_lab_csv event_id=4625
+| bin _time span=10m
+| stats count as failures dc(account) as distinct_accounts values(account) as accounts by _time source_ip host
+| where failures >= 5
+
+Investigation drilldown
+index=auth_lab sourcetype=auth_lab_csv source_ip="192.0.2.44"
+| sort 0 _time
+| table _time host source_ip account event_id
