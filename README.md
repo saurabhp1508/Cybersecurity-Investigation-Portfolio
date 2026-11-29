@@ -1,37 +1,40 @@
-# Week 2 — Splunk authentication monitoring demo
+# Python Security Log Analyzer
 
-The CSV contains synthetic Windows-style events. Event 4625 represents failed
-logon and event 4624 represents successful logon. See Microsoft's
-[Audit Logon reference](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-logon).
+A SOC portfolio project that reads authentication logs and flags source IPs
+with repeated login failures. The included CSV uses synthetic events and
+documentation IP addresses.
 
-## Run the lab
+## Run the demo
 
-1. In your Splunk lab, create an index named `auth_lab`.
-2. Upload `windows-auth.csv` through Add Data. Set the source type to
-   `auth_lab_csv` using CSV field extraction. Check in the preview that
-   `_time` uses the first column and that all five columns are extracted.
-3. Set the search time picker to All time and run the searches in
-   `splunk-searches.txt`. Save the first three as dashboard panels.
-4. For a scheduled rule, use cron `*/10 * * * *`, earliest `-10m@m`,
-   latest `@m`, and trigger when the number of results is greater than zero.
-   The dated sample is for historical replay with All time. To exercise the
-   scheduled alert, import a copy with the same relative event timing inside
-   a recent completed ten-minute window and run that window.
-5. Compare your dashboard with `dashboard.html` and save a screenshot from
-   your own Splunk instance once the panels display the expected values.
+Requires Python 3.11 or later and uses only the standard library.
+From this directory, run:
 
-The rule groups by source and host in fixed ten-minute UTC buckets.
-Activity straddling two buckets can escape this threshold. A live deployment
-also needs to account for delayed ingestion.
+```console
+python analyzer.py samples/authentication.csv --output incident-report.md
+```
 
-The HTML preview and findings were verified against the CSV locally.
-Splunk ingestion, dashboard rendering and alert execution still need a run
-in a Splunk instance.
+On Windows, use `py` if `python` is unavailable. Compare your output with
+[samples/incident-report.md](samples/incident-report.md). Use
+`--threshold` and `--window-minutes` to tune the rule.
 
-## Project files
+## Input and detection
 
-- [Investigation report](SIEM_Investigation_Report.md)
-- [HTML dashboard preview](dashboard.html) — download and open in a browser
-- [Splunk searches](splunk-searches.txt)
-- [Synthetic Windows authentication logs](windows-auth.csv)
-- [GitHub upload guide](GITHUB_UPLOAD.md)
+Provide a UTF-8 CSV with `timestamp,source_ip,username,outcome`.
+Use ISO 8601 timestamps with a UTC offset or `Z`, an IPv4 or IPv6 address,
+a username, and an outcome of `success` or `failure`. The script sorts
+failures by time and reports the busiest rolling window per source.
+By default, five failures in ten minutes trigger a finding. Events exactly
+ten minutes apart count in the same window. Successful logins do not
+contribute to the count or reset it.
+
+The sample produces one finding for `192.0.2.44` across two lab accounts.
+Multiple accounts from one IP warrant review. Shared gateways, legitimate
+retry behavior, and other host evidence can affect interpretation. This
+project accepts normalized CSV input and does not read Windows EVTX directly.
+
+See [ROADMAP.md](ROADMAP.md) for the six-week portfolio plan.
+
+## Portfolio documentation
+
+- [Project report (PDF)](Python_Security_Log_Analyzer_Report.pdf)
+- [GitHub upload instructions](GITHUB_UPLOAD.md)
