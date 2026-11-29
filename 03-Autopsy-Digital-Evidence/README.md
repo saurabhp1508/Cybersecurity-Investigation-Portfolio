@@ -16,7 +16,7 @@ Create case and host in Autopsy; import the designated image; record any validat
 - **Documentation:** The report addresses time zones and clock skew as relevant to reconstructing reliable forensic timelines. (Autopsy report p. 3)
 
 ## Evidence and limitations
-The supplied assignment does not provide actual calculated hash strings or a complete artifact inventory. An import-success screenshot does not independently establish full chain of custody.
+Page 5 shows terminal output for the MD5 and SHA-256 hashes of usbstick.raw. The disk image is unavailable for recomputation. The separate picture-file MD5 and a complete artifact inventory are not provided. An import-success screenshot does not independently establish full chain of custody.
 
 ## Repository contents
 - `Technical_Report.pdf` — polished technical report

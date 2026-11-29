@@ -1,0 +1,9 @@
+timestamp,source_ip,username,outcome
+2026-11-18T09:10:00Z,192.0.2.44,lab-admin,failure
+2026-11-18T09:00:00Z,192.0.2.44,lab-user,failure
+2026-11-18T09:01:00Z,192.0.2.44,lab-user,failure
+2026-11-18T09:02:00Z,192.0.2.44,lab-user,success
+2026-11-18T09:03:00Z,192.0.2.44,lab-admin,failure
+2026-11-18T09:04:00Z,192.0.2.44,lab-admin,failure
+2026-11-18T09:05:00Z,198.51.100.7,lab-user,failure
+2026-11-18T09:21:00Z,192.0.2.44,lab-user,failure
