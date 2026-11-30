@@ -14,4 +14,4 @@ Five documented projects. Projects 1-4 each have a technical PDF report, a findi
 Conducted hands-on cybersecurity lab investigations spanning Wireshark packet analysis, Windows forensic artifacts, Autopsy evidence handling, CVE-based vulnerability assessment and Splunk detection engineering on synthetic authentication data; documented methodology, findings and investigative limitations.
 
 ## Publication note
-Review the included coursework PDFs for identifying details before publishing publicly. The evidence PDFs contain the author's name and course code, and some carry document-author metadata. Original PCAPs and raw disk images are not included.
+Review the included coursework PDFs for identifying details before publishing publicly. Document metadata (author, creator, XMP) has been stripped from the evidence PDFs, but the page content still shows the author's name and course code. Original PCAPs and raw disk images are not included.
