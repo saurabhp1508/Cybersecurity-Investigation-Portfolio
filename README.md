@@ -1,37 +1,17 @@
-# Week 2 — Splunk authentication monitoring demo
+# Cybersecurity Investigation Portfolio
 
-The CSV contains synthetic Windows-style events. Event 4625 represents failed
-logon and event 4624 represents successful logon. See Microsoft's
-[Audit Logon reference](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-logon).
+**Saurabh Pathare** | Security Operations / Digital Forensics / Vulnerability Analysis
 
-## Run the lab
+Five documented projects. Projects 1-4 each have a technical PDF report, a findings CSV and source evidence. Project 5 is a Splunk SIEM lab built on synthetic data. These are educational lab investigations, not claims of professional incident response.
 
-1. In your Splunk lab, create an index named `auth_lab`.
-2. Upload `windows-auth.csv` through Add Data. Set the source type to
-   `auth_lab_csv` using CSV field extraction. Check in the preview that
-   `_time` uses the first column and that all five columns are extracted.
-3. Set the search time picker to All time and run the searches in
-   `splunk-searches.txt`. Save the first three as dashboard panels.
-4. For a scheduled rule, use cron `*/10 * * * *`, earliest `-10m@m`,
-   latest `@m`, and trigger when the number of results is greater than zero.
-   The dated sample is for historical replay with All time. To exercise the
-   scheduled alert, import a copy with the same relative event timing inside
-   a recent completed ten-minute window and run that window.
-5. Compare your dashboard with `dashboard.html` and save a screenshot from
-   your own Splunk instance once the panels display the expected values.
+- [Wireshark Network Traffic Analysis](01-Wireshark-Network-Traffic-Analysis/README.md) — [Report](01-Wireshark-Network-Traffic-Analysis/Technical_Report.pdf)
+- [Windows Digital Forensics Investigation](02-Windows-Digital-Forensics/README.md) — [Report](02-Windows-Digital-Forensics/Technical_Report.pdf)
+- [Autopsy Digital Evidence Analysis](03-Autopsy-Digital-Evidence/README.md) — [Report](03-Autopsy-Digital-Evidence/Technical_Report.pdf)
+- [Vulnerability Assessment and Risk Analysis](04-Vulnerability-Assessment/README.md) — [Report](04-Vulnerability-Assessment/Technical_Report.pdf)
+- [Splunk SIEM Authentication Lab](05-Splunk-SIEM-Lab/README.md) — [Report](05-Splunk-SIEM-Lab/SIEM_Investigation_Report.md) · synthetic Windows authentication logs, Splunk searches and a dashboard preview
 
-The rule groups by source and host in fixed ten-minute UTC buckets.
-Activity straddling two buckets can escape this threshold. A live deployment
-also needs to account for delayed ingestion.
+## Suggested resume line
+Conducted hands-on cybersecurity lab investigations spanning Wireshark packet analysis, Windows forensic artifacts, Autopsy evidence handling, CVE-based vulnerability assessment and Splunk detection engineering on synthetic authentication data; documented methodology, findings and investigative limitations.
 
-The HTML preview and findings were verified against the CSV locally.
-Splunk ingestion, dashboard rendering and alert execution still need a run
-in a Splunk instance.
-
-## Project files
-
-- [Investigation report](SIEM_Investigation_Report.md)
-- [HTML dashboard preview](dashboard.html) — download and open in a browser
-- [Splunk searches](splunk-searches.txt)
-- [Synthetic Windows authentication logs](windows-auth.csv)
-- [GitHub upload guide](GITHUB_UPLOAD.md)
+## Publication note
+Review the included coursework PDFs for identifying details before publishing publicly. The evidence PDFs contain the author's name and course code, and some carry document-author metadata. Original PCAPs and raw disk images are not included.
