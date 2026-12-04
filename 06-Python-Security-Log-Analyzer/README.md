@@ -32,9 +32,6 @@ Multiple accounts from one IP warrant review. Shared gateways, legitimate
 retry behavior, and other host evidence can affect interpretation. This
 project accepts normalized CSV input and does not read Windows EVTX directly.
 
-See [ROADMAP.md](ROADMAP.md) for the six-week portfolio plan.
-
 ## Portfolio documentation
 
 - [Project report (PDF)](Python_Security_Log_Analyzer_Report.pdf)
-- [GitHub upload instructions](GITHUB_UPLOAD.md)
