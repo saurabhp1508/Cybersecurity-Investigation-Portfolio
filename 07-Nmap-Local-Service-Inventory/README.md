@@ -37,6 +37,6 @@ Use Nmap and Python 3. Run the commands in PowerShell from this directory. The s
 
 `-sT` makes ordinary TCP connection attempts, `-p` limits the check to one port, and `-oN` saves a human-readable record. The HTTP request confirms the protocol independently of the service label in the Nmap output.
 
-See the [investigation report](Investigation_Report.md) for the expected results and interview walkthrough. The provided results are illustrative. Use your own saved output to document the observed states.
+See the [investigation report](Investigation_Report.md) for observed results, original scan outputs, and an interview walkthrough. The recorded run was performed on Linux. The Windows commands above are for reproducing the same lab.
 
 Reference: [Nmap TCP Connect Scan](https://nmap.org/book/scan-methods-connect-scan.html).
