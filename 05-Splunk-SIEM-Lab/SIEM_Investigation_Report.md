@@ -7,7 +7,7 @@
 
 ## Executive summary
 
-A threshold rule identified five failed logons from `192.0.2.44` to
+Reproducing the threshold rule against the synthetic dataset identified five failed logons from `192.0.2.44` to
 `LAB-PC` across two accounts. A successful logon for one of those
 accounts followed at 09:06 UTC. The sequence warrants checking whether
 the successful session matches expected activity. The sample contains
@@ -31,8 +31,7 @@ as 4625 and successful logons as 4624. See
 
 The [Splunk searches](splunk-searches.txt) reproduce this workflow when run
 against the CSV in Splunk. The included [dashboard](dashboard.html) is an
-HTML preview generated from the sample. Counts and findings were checked
-locally. Live ingestion, search and scheduled alert execution are pending.
+HTML preview generated from the sample. Counts and findings were independently reproduced with [validate_sample.py](validate_sample.py). Live Splunk ingestion, search and scheduled alert execution are outside the verified scope.
 
 ## Event timeline
 

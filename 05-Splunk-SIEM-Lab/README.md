@@ -1,4 +1,4 @@
-# Week 2 — Splunk authentication monitoring demo
+# Splunk authentication monitoring prototype
 
 The CSV contains synthetic Windows-style events. Event 4625 represents failed
 logon and event 4624 represents successful logon. See Microsoft's
@@ -25,11 +25,11 @@ Activity straddling two buckets can escape this threshold. A live deployment
 also needs to account for delayed ingestion.
 
 The HTML preview and findings were verified against the CSV locally.
-Splunk ingestion, dashboard rendering and alert execution still need a run
-in a Splunk instance.
+The included Python validator independently reproduces the sample counts and flag. Run `python validate_sample.py` from this folder. Live Splunk ingestion, dashboard rendering and alert execution are outside the verified scope.
 
 ## Project files
 
+- [Sample validation script](validate_sample.py) — independent Python reproduction
 - [Investigation report](SIEM_Investigation_Report.md)
 - [HTML dashboard preview](dashboard.html) — download and open in a browser
 - [Splunk searches](splunk-searches.txt)

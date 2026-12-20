@@ -1,27 +1,36 @@
-# Windows Digital Forensics Investigation
+# Windows Digital Forensics
 
-**Author:** Saurabh Pathare  
-**Category:** Cybersecurity / Digital Forensics / Security Analysis
+**Evidence basis:** Coursework narrative  
+**Tools and method:** Linux mount | NTFS | Windows registry
 
-## Project overview
-This project documents investigative methods and results from a controlled lab, using original coursework evidence. The technical report provides scope, methodology, observations, limitations and next steps.
+## Objective
 
-## Tools and techniques
-Identify the image and loop device; mount read-only and noexec; inspect Users and Recycle Bin; use chntpw to inspect SAM account information; examine recent-file metadata and registry hives; record timestamps and file hashes.
+Review a Windows disk image while minimizing changes to the evidence and documenting relevant system and user artifacts.
 
-## Findings
-- **Evidence handling:** A Windows image named image-ntfs.raw was attached using losetup and mounted read-only with noexec; df confirmed the mounted volume. (Windows report p. 1)
-- **Accounts and deleted files:** The mounted Users directory contained Public and Student User directories; two deleted PDFs were identified under the Student User Documents area, and the source report says MD5 hashes were obtained but does not list the values. (Windows report p. 2)
-- **User activity:** The investigation reviewed recent SDelete.zip extraction metadata and recorded a coursework observation of Firefox Installer.exe execution without a corroborating artifact or timestamp in the published evidence. (Windows report p. 2)
-- **System configuration:** Registry examination reported Windows 10 Pro N and software including VirtualBox, Chrome and Firefox. (Windows report p. 2)
+## Method
 
-## Evidence and limitations
-The raw image, actual MD5 values and full timestamp records were not supplied. This report summarizes recorded observations and does not claim fresh acquisition or independent validation.
+The lab report describes read-only/noexec mounting, review of the Users directory, deleted-file metadata and Windows registry information.
 
-## Repository contents
-- `Technical_Report.pdf` — polished technical report
-- `findings.csv` — structured findings and source locations
-- `evidence/` — original source lab report(s), including embedded screenshots
+## Key findings
 
-## Ethical use
-Use only evidence you are authorized to analyze. Do not upload private captures, credentials or sensitive personal data.
+- **Evidence handling:** The coursework documents use of a loop device and read-only/noexec mount for image-ntfs.raw. The source image and command output are not provided. (Windows evidence report, p. 1).
+- **User and deleted-file artifacts:** Public and Student User directories and two deleted PDFs were reported. The report mentions MD5 values but does not provide them. Profile directories do not establish human identity. (Windows evidence report, p. 2).
+- **Activity and configuration:** SDelete.zip metadata, Firefox Installer.exe execution and Windows 10 Pro N with VirtualBox, Chrome and Firefox were reported. Execution is not corroborated by a timestamped artifact in the published report. (Windows evidence report, p. 2).
+
+## Business relevance
+
+Explain why evidence preservation, artifact correlation and accurate system context matter in incident response.
+
+## Scope and confidence
+
+Narrative-only source: no image, hash values, screenshots or timestamped registry/ execution records are supplied. Findings are documented coursework observations, not independently confirmed forensic results.
+
+## Files
+
+- [Technical report (PDF)](Technical_Report.pdf)
+- [Structured findings (CSV)](findings.csv)
+- [Original Windows forensic coursework](evidence/Lab%20Report%20Windows%20Forensic%20Analysis.pdf) — narrative source.
+
+## Attribution
+
+Original CSC620 coursework: Lab Report Windows Forensic Analysis.pdf, pp. 1–2.

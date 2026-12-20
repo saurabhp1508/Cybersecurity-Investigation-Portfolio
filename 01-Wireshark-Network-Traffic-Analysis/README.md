@@ -1,27 +1,36 @@
-# Wireshark Network Traffic Analysis
+# Network Traffic Analysis
 
-**Author:** Saurabh Pathare  
-**Category:** Cybersecurity / Digital Forensics / Security Analysis
+**Evidence basis:** Coursework with screenshots  
+**Tools and method:** Wireshark | Packet investigation
 
-## Project overview
-This project documents investigative methods and results from a controlled lab, using original coursework evidence. The technical report provides scope, methodology, observations, limitations and next steps.
+## Objective
 
-## Tools and techniques
-If you have the original coursework PCAP, open it in Wireshark; use Statistics > Conversations to sort IPv4/TCP by bytes; isolate a conversation with its display filter; inspect HTTP headers and Follow TCP Stream; examine GeoIP endpoints; inspect FTP data streams and export authorized objects.
+Interpret captured network traffic and distinguish observable protocol artifacts from security conclusions.
 
-## Findings
-- **TCP conversations:** Wireshark IPv4 conversation inspection identified 24.6.173.220 and 209.177.86.18 as the highest-volume pair reported in the lab, approximately 655 KB in the overview. A separate filtered view reports approximately 100 KB; the two values refer to different views and are not reconciled in the source. (Packetintrospection.pdf pp. 1-2)
-- **HTTP header investigation:** Follow TCP Stream / HTTP inspection revealed X-Slogan header values including “Sniffing the glue holds the internet together” and “Sniff free or die.” (Packetintrospection.pdf pp. 3-4)
-- **Geolocation:** Wireshark GeoIP map was used to inspect endpoints; the map screenshot labels 24.6.181.160 near Santa Clara, California, with 682 packets and 711 k bytes as displayed. The screenshot shows a Santa Clara endpoint. It does not establish aggregate traffic for Milpitas. Geolocation is approximate. (Packetintrospection.pdf p. 2)
-- **FTP artifact identification:** The lab identified pantheon.jpg in an FTP session and attempted extraction. The browser preview reported an error, so readable image recovery was not confirmed. (Packetintrospection.pdf pp. 5-6)
+## Method
 
-## Evidence and limitations
-No original PCAP is included in the uploaded files. The reported traffic is not, by itself, evidence of compromise. Packet totals and cryptographic hashes cannot be independently recalculated from the PDF screenshots.
+Inspect IPv4 conversation statistics; narrow the view with filters; follow TCP streams; review GeoIP output and the FTP session.
 
-## Repository contents
-- `Technical_Report.pdf` — polished technical report
-- `findings.csv` — structured findings and source locations
-- `evidence/` — original source lab report(s), including embedded screenshots
+## Key findings
 
-## Ethical use
-Use only evidence you are authorized to analyze. Do not upload private captures, credentials or sensitive personal data.
+- **Conversation analysis:** The coursework reports approximately 655 k bytes for the leading IPv4 pair. A separate filtered view reports approximately 100 k bytes. These are different views; no packet count or reconciled total is established. (Packetintrospection.pdf, pp. 1–2).
+- **HTTP and GeoIP:** HTTP X-Slogan headers were visible. A GeoIP map labels an endpoint near Santa Clara (682 packets; 711 k bytes as displayed). Approximate location is not proof of identity or activity in Milpitas. (Packetintrospection.pdf, pp. 2–4).
+- **FTP artifact:** The filename pantheon.jpg appears in the FTP stream; the browser displays an error on attempted viewing. Successful image recovery is not established. (Packetintrospection.pdf, pp. 5–6).
+
+## Business relevance
+
+Prioritize high-volume connections for investigation, interpret application-layer metadata and avoid mistaking indicators for confirmed malicious behavior.
+
+## Scope and confidence
+
+The underlying capture is not included. Screenshot observations are reviewable but cannot be independently replayed; the packet counts and recovery outcome must not be overstated.
+
+## Files
+
+- [Technical report (PDF)](Technical_Report.pdf)
+- [Structured findings (CSV)](findings.csv)
+- [Original packet-introspection coursework](evidence/Packetintrospection.pdf) — original lab evidence; contains raw HTTP headers, not intended for public presentation.
+
+## Attribution
+
+Original CSC620 packet-introspection coursework, attributed as academic lab material. Wireshark User Guide: https://www.wireshark.org/docs/wsug_html_chunked/
