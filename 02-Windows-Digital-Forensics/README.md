@@ -19,9 +19,8 @@ Identify the image and loop device; mount read-only and noexec; inspect Users an
 The raw image, actual MD5 values and full timestamp records were not supplied. This report summarizes recorded observations and does not claim fresh acquisition or independent validation.
 
 ## Repository contents
-- `Technical_Report.pdf` — polished technical report
-- `findings.csv` — structured findings and source locations
-- `evidence/` — original source lab report(s), including embedded screenshots
+- [Technical report](Technical_Report.pdf)
+- [Lab Report Windows Forensic Analysis.pdf](evidence/Lab%20Report%20Windows%20Forensic%20Analysis.pdf)
 
 ## Ethical use
 Use only evidence you are authorized to analyze. Do not upload private captures, credentials or sensitive personal data.

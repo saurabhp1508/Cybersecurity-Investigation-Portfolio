@@ -32,6 +32,6 @@ Multiple accounts from one IP warrant review. Shared gateways, legitimate
 retry behavior, and other host evidence can affect interpretation. This
 project accepts normalized CSV input and does not read Windows EVTX directly.
 
-## Portfolio documentation
+## Reproduced sample results
 
-- [Project report (PDF)](Python_Security_Log_Analyzer_Report.pdf)
+The synthetic sample produced five failures across two lab accounts from 09:00 to 09:10 UTC. With `--window-minutes 9`, no source qualified. The [sample output](samples/incident-report.md) records the default settings.

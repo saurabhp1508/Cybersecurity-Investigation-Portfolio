@@ -19,9 +19,14 @@ If you have the original coursework PCAP, open it in Wireshark; use Statistics >
 No original PCAP is included in the uploaded files. The reported traffic is not, by itself, evidence of compromise. Packet totals and cryptographic hashes cannot be independently recalculated from the PDF screenshots.
 
 ## Repository contents
-- `Technical_Report.pdf` — polished technical report
-- `findings.csv` — structured findings and source locations
-- `evidence/` — original source lab report(s), including embedded screenshots
+- [Technical report](Technical_Report.pdf)
+- [Document11.pdf](evidence/Document11.pdf)
+- [Packetintrospection.pdf](evidence/Packetintrospection.pdf)
 
 ## Ethical use
 Use only evidence you are authorized to analyze. Do not upload private captures, credentials or sensitive personal data.
+
+## Method reference
+
+- [Wireshark User’s Guide](https://www.wireshark.org/docs/wsug_html_chunked/)
+- The source coursework also cites *Wireshark 101: Essential Skills for Network Analysis* (2013).

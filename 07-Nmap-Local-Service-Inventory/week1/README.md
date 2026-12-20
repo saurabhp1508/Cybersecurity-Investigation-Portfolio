@@ -12,7 +12,7 @@ This extension turns the existing local service inventory into a reproducible, e
 | [Nmap report generator](analyze_scans.py) | Parses saved plain-text or explicit-port XML records, produces CSV/Markdown and hashes inputs |
 | [Scan inventory](outputs/scan_inventory.csv) | Actual output from the repository's December 6 Nmap records |
 | [Scan summary](outputs/scan_summary.md) | Human-readable phase comparison |
-| [Unit tests](test_analyze_scans.py) / [results](outputs/unit_test_results.txt) | Seven passing checks, including clearly synthetic XML fixture |
+| [Unit tests](test_analyze_scans.py) | Seven passing checks, including clearly synthetic XML fixture |
 | [Independent check](local_control_check.py) / [results](outputs/local_control_check.json) | Fresh December 20 local connectivity and HTTP test in the assistant's Linux workspace |
 | [Windows reproduction and packet evidence](Windows_Validation.md) | Complete remaining hands-on Nmap/Wireshark work on an authorized machine |
 

@@ -19,9 +19,8 @@ Create case and host in Autopsy; import the designated image; record any validat
 Page 5 shows terminal output for the MD5 and SHA-256 hashes of usbstick.raw. The disk image is unavailable for recomputation. The separate picture-file MD5 and a complete artifact inventory are not provided. An import-success screenshot does not independently establish full chain of custody.
 
 ## Repository contents
-- `Technical_Report.pdf` — polished technical report
-- `findings.csv` — structured findings and source locations
-- `evidence/` — original source lab report(s), including embedded screenshots
+- [Technical report](Technical_Report.pdf)
+- [Lab Report SAURABH (3).pdf](evidence/Lab%20Report%20SAURABH%20%283%29.pdf)
 
 ## Ethical use
 Use only evidence you are authorized to analyze. Do not upload private captures, credentials or sensitive personal data.

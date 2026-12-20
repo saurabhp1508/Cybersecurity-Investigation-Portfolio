@@ -26,7 +26,7 @@ A separate assistant-run Linux experiment on 20 December independently reproduce
 | Activate controlled service | Inspect running Nmap result and independent HTTP check | [running.txt](../evidence/running.txt), [http-check.txt](../evidence/http-check.txt) |
 | Validate shutdown | Compare port state after stopping the listener | [stopped.txt](../evidence/stopped.txt) |
 | Normalize data | Parse each explicit TCP state; compute SHA-256 and export structured report | [analyze_scans.py](analyze_scans.py), [CSV](outputs/scan_inventory.csv) |
-| Test reporting | Validate historical results, XML parsing (synthetic fixture), malformed/wrong inputs and unexpected sequence | [Seven test results](outputs/unit_test_results.txt) |
+| Test reporting | Validate historical results, XML parsing (synthetic fixture), malformed/wrong inputs and unexpected sequence | [Seven unit tests](test_analyze_scans.py) |
 | Independent control | Start and stop an agent-owned HTTP server and test TCP/HTTP locally | [JSON result](outputs/local_control_check.json) |
 
 The original Nmap records identify the host as up and show service label `http-alt` in all three states. Nmap's label alone does not establish the application protocol; the HTTP check does. No version-detection or vulnerability finding is inferred.
