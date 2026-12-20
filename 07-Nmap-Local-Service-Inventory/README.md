@@ -40,3 +40,7 @@ Use Nmap and Python 3. Run the commands in PowerShell from this directory. The s
 See the [investigation report](Investigation_Report.md) for observed results, original scan outputs, and an interview walkthrough. The recorded run was performed on Linux. The Windows commands above are for reproducing the same lab.
 
 Reference: [Nmap TCP Connect Scan](https://nmap.org/book/scan-methods-connect-scan.html).
+
+## Week 1 project extension
+
+See the [December network security assessment extension](week1/README.md) for automated reporting, historical evidence analysis, passing tests, an independent local control check, and the remaining Windows Nmap/Wireshark validation steps.

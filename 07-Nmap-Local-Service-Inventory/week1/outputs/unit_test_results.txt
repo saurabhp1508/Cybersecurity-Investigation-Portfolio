@@ -1,0 +1,12 @@
+test_existing_nmap_evidence (test_analyze_scans.ReportTests.test_existing_nmap_evidence) ... ok
+test_malformed_text (test_analyze_scans.ReportTests.test_malformed_text) ... ok
+test_missing_port (test_analyze_scans.ReportTests.test_missing_port) ... ok
+test_non_loopback_rejected (test_analyze_scans.ReportTests.test_non_loopback_rejected) ... ok
+test_unexpected_transition_needs_review (test_analyze_scans.ReportTests.test_unexpected_transition_needs_review) ... ok
+test_wrong_host (test_analyze_scans.ReportTests.test_wrong_host) ... ok
+test_xml_explicit_port_fixture (test_analyze_scans.ReportTests.test_xml_explicit_port_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK

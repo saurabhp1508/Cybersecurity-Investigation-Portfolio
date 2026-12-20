@@ -1,0 +1,4 @@
+phase,host,port,protocol,state,service_label,source_file,sha256
+baseline,127.0.0.1,8000,tcp,closed,http-alt,baseline.txt,e120e0db7617effa096d78035fba76ec31ec260d9833a32f136f4d09bee78976
+running,127.0.0.1,8000,tcp,open,http-alt,running.txt,ade90d5205cc88f9db3b9f35005629b1e0221fd4fa08f984d862a28cc56aa350
+stopped,127.0.0.1,8000,tcp,closed,http-alt,stopped.txt,b2af640522a933b99c35641eca2bb6b4556de93c5d776199f93855940aac3967
